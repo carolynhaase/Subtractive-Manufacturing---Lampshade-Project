@@ -15,7 +15,7 @@ At first I wanted to explore how I could use shadows to create a story.  I thoug
 
 Next, I made a larger prototype that I cut out using the Cricut with the full scene of a canoer paddling a canoe.  I made a drawing with 3 images: first the canoer with the paddle vertical at the start of the stroke, second the canoer with the paddle in the water mid-stroke, and third with the paddle horizontal and out of the water at the end of the stroke.  The shadows displayed well on the wall but my current lampshade only had 3 sides and it would need at least 6 to be complete.  The biggest challenge was making a frame or structure that would support the lampshade and allow it to spin smoothly and quickly.  Without this frame it didn't make much sense for me to cut out a second sheet of cardstock to complete it.
 
-![Scene sketch](V1_canoer.jpeg)
+![Scene sketch](v1_canoer.jpeg)
 ![2nd prototype](Canoe_2.jpeg)
 
 At this point I chose to Pivot directions. My instructor, Jonah, encouraged me to explore how I could add dimensions or texture to my design.  I made a few test swatches on an unused part of my first prototype.
