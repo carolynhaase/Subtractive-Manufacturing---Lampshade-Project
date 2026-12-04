@@ -9,14 +9,22 @@
   --bg:#090807;--panel:#12100e;--text:#f4e9d8;--muted:#b6a797;
   --ember:#ff9b45;--flame:#ff5b24;--line:rgba(255,177,91,.19);
 }
-.sketch-image {
-transform: rotate(-90deg);
-}
-  .sketch-layout {
+.sketch-layout {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 30px;
+  gap: 25px;
+}
+
+.sketch-layout .sketch-image {
+  width: 100%;
+  max-width: 400px;
+  max-height: 400px;
+  height: auto;
+  object-fit: contain;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  margin: 20px auto;
 }
 
 .sketch-layout .sketch-image {
@@ -61,15 +69,31 @@ p{max-width:850px;color:#d1c2b1;margin:0 0 22px}
 .copy{max-width:880px}
 .copy p{font-size:1rem;line-height:1.85}
 .feature{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
-.feature img,.gallery img,.wide img {
+.feature img,
+.gallery img,
+.wide img,
+.duo img {
   display: block;
   width: 100%;
+  max-width: 650px;
+  max-height: 500px;
   height: auto;
   object-fit: contain;
+  margin-left: auto;
+  margin-right: auto;
+
   border: 1px solid rgba(255,174,94,.22);
   box-shadow: 0 0 12px rgba(255,125,43,.18),
               0 0 38px rgba(255,91,26,.12),
               0 20px 60px rgba(0,0,0,.55);
+}
+
+.hero-visual img {
+  width: 100%;
+  max-width: 650px;
+  max-height: 500px;
+  height: auto;
+  object-fit: contain;
 }
 
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:35px}
