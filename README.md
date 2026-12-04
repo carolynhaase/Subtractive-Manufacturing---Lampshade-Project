@@ -10,10 +10,12 @@ We were tasked with designing a lampshade for an incandescent lightbulb using 80
 
 At first I wanted to explore how I could use shadows to create a story.  I thought of a flipbook animation and a Zoetrope.  I wanted to mimic these effects using just the shadow from the lightbulb against a nearby wall.  By spinning the lampshade quickly with between the different images on each side it would give the appearance of a moving image.  I chose to use the cardstock because it could be folded more easily without needing notches or joints.  My first prototype was very simple and hand-cut with the goal figuring out what size to make the lampshade and the distances between the bulb & the lampshade and the lampshade & the wall to get a recognizable shadow. I found that the lampshade needed to be about a meter from the wall with the bulb about 20 cm away from the lampshade.  Even here the shadow was still somewhat blurry which also told me that I should not make the details of the image too small.
 
+![Sketches](sketch.jpeg)
 ![1st prototype](canoe_1.jpeg)
 
 Next, I made a larger prototype that I cut out using the Cricut with the full scene of a canoer paddling a canoe.  I made a drawing with 3 images: first the canoer with the paddle vertical at the start of the stroke, second the canoer with the paddle in the water mid-stroke, and third with the paddle horizontal and out of the water at the end of the stroke.  The shadows displayed well on the wall but my current lampshade only had 3 sides and it would need at least 6 to be complete.  The biggest challenge was making a frame or structure that would support the lampshade and allow it to spin smoothly and quickly.  Without this frame it didn't make much sense for me to cut out a second sheet of cardstock to complete it.
 
+![Scene sketch](V1_canoer.jpeg)
 ![2nd prototype](Canoe_2.jpeg)
 
 At this point I chose to Pivot directions. My instructor, Jonah, encouraged me to explore how I could add dimensions or texture to my design.  I made a few test swatches on an unused part of my first prototype.
