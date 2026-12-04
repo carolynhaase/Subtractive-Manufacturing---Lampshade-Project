@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtractive Manufacturing — Lampshade Project</title>
+<style>
+:root{
+  --bg:#090807;--panel:#12100e;--text:#f4e9d8;--muted:#b6a797;
+  --ember:#ff9b45;--flame:#ff5b24;--line:rgba(255,177,91,.19);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(ellipse at 50% 4%,rgba(154,65,20,.17),transparent 38rem),
+    radial-gradient(ellipse at 90% 58%,rgba(105,43,14,.10),transparent 35rem),var(--bg);
+  color:var(--text);font:16px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+a{color:var(--ember)}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
+  gap:20px;padding:20px 5vw;border-bottom:1px solid var(--line);background:rgba(9,8,7,.82)}
+.brand{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#f5c18b}
+nav{display:flex;flex-wrap:wrap;gap:19px}
+nav a{text-decoration:none;color:var(--muted);font-size:.76rem}
+nav a:hover{color:var(--ember);text-shadow:0 0 12px rgba(255,142,54,.7)}
+.hero{min-height:84vh;display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:5vw;padding:7vw 7vw 8vw}
+.kicker{color:var(--ember);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(3.1rem,7vw,7.5rem);line-height:.96;letter-spacing:-.055em;margin:22px 0}
+.hero p{max-width:480px;color:var(--muted);font-size:1rem}
+.hero-visual{position:relative}
+.hero-visual:before{content:"";position:absolute;inset:12% 10%;background:rgba(255,104,28,.26);filter:blur(75px);z-index:0}
+.hero-visual img{position:relative;width:100%;height:min(75vh,760px);object-fit:cover;object-position:center;
+  border:1px solid rgba(255,183,105,.25);box-shadow:0 0 18px rgba(255,122,44,.25),0 0 65px rgba(255,91,26,.17),0 28px 90px #000}
+.hero-tag{margin-top:30px;color:#d98a50;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+main{max-width:1440px;margin:auto;padding:0 6vw}
+section{padding:105px 0;border-top:1px solid var(--line);scroll-margin-top:25px}
+.section-title{display:flex;align-items:baseline;gap:22px;margin-bottom:42px}
+.section-title .index{color:var(--ember);font-size:.7rem;letter-spacing:.18em}
+h2{font-size:clamp(2.4rem,4.6vw,4.5rem);line-height:1.04;letter-spacing:-.035em;margin:0;text-shadow:0 0 25px rgba(255,117,43,.13)}
+h3{font-size:1.65rem;margin:0 0 16px}
+p{max-width:850px;color:#d1c2b1;margin:0 0 22px}
+.copy{max-width:880px}
+.copy p{font-size:1rem;line-height:1.85}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+.feature img,.gallery img,.wide img{display:block;width:100%;object-fit:cover;border:1px solid rgba(255,174,94,.22);
+  box-shadow:0 0 12px rgba(255,125,43,.18),0 0 38px rgba(255,91,26,.12),0 20px 60px rgba(0,0,0,.55)}
+.feature img{aspect-ratio:4/3}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:35px}
+.gallery figure{margin:0}
+.gallery img{aspect-ratio:4/3}
+.gallery .portrait img{aspect-ratio:4/5}
+figcaption{font-size:.72rem;color:#a98f78;margin:11px 2px 0}
+.wide{margin:42px 0 0;position:relative}
+.wide:before{content:"";position:absolute;inset:15% 8%;background:rgba(255,100,27,.2);filter:blur(65px);z-index:-1}
+.wide img{max-height:850px;aspect-ratio:16/9}
+.text-block{max-width:900px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
+.duo img{width:100%;border:1px solid var(--line);box-shadow:0 0 35px rgba(255,112,37,.16)}
+.files{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.files a{padding:12px 17px;border:1px solid rgba(255,161,78,.4);text-decoration:none;font-size:.8rem;color:#ffc181;
+  box-shadow:0 0 16px rgba(255,117,43,.1)}
+.files a:hover{background:rgba(255,127,45,.12);box-shadow:0 0 24px rgba(255,117,43,.28)}
+footer{margin-top:30px;padding:42px 6vw;border-top:1px solid var(--line);color:#9e8b79;font-size:.75rem;letter-spacing:.08em}
+@media(max-width:760px){
+ header{align-items:flex-start;flex-direction:column}nav{gap:12px}
+ .hero{grid-template-columns:1fr;padding:70px 7vw;min-height:auto}
+ .hero-visual img{height:auto;max-height:580px}
+ main{padding:0 7vw}section{padding:75px 0}
+ .feature,.duo{grid-template-columns:1fr}.gallery{gap:12px}
+ .section-title{align-items:flex-start;flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Subtractive Manufacturing · Lampshade Project</div>
+  <nav aria-label="Project sections">
+    <a href="#overview">Overview</a><a href="#design">Design Process</a><a href="#cad">CAD Modeling</a><a href="#future">Future Opportunities</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="kicker">Subtractive Manufacturing / Project</div>
+    <h1>Light,<br>layered.</h1>
+    <p>Subtractive-Manufacturing---Lampshade-Project</p>
+    <div class="hero-tag">A lampshade exploration in light and shadow</div>
+  </div>
+  <div class="hero-visual">
+    <img src="fire_2.jpeg" alt="Final layered flame lampshade glowing with light">
+  </div>
+</div>
+
+<main>
+<section id="overview">
+  <div class="section-title"><span class="index">01</span><h2>Project Overview</h2></div>
+  <div class="copy">
+    <h3>Objective:</h3>
+    <p>We were tasked with designing a lampshade for an incandescent lightbulb using 80 lb. cardstock or 2mm thick greyboard. We had access to an XTool M2 laser cutter and a Cricut Maker 3. In addition we were able to use glue, and take if needed to complete the structures. The goal was to create several different designs and iterate and evolve the product throughout the design process.</p>
+  </div>
+</section>
+
+<section id="design">
+  <div class="section-title"><span class="index">02</span><h2>Design Process</h2></div>
+  <h3>Concept Development</h3>
+  <div class="feature">
+    <div class="copy">
+      <p>At first I wanted to explore how I could use shadows to create a story. I thought of a flipbook animation and a Zoetrope. I wanted to mimic these effects using just the shadow from the lightbulb against a nearby wall. By spinning the lampshade quickly with between the different images on each side it would give the appearance of a moving image. I chose to use the cardstock because it could be folded more easily without needing notches or joints.</p>
+     </div>	
+     <img src="sketch.jpeg" alt="Initial lampshade concept sketch">
+     </div>
+      <p>My first prototype was very simple and hand-cut with the goal figuring out what size to make the lampshade and the distances between the bulb &amp; the lampshade and the lampshade &amp; the wall to get a recognizable shadow. I found that the lampshade needed to be about a meter from the wall with the bulb about 20 cm away from the lampshade. Even here the shadow was still somewhat blurry which also told me that I should not make the details of the image too small.</p>
+  </div>
+  <div class="gallery">
+    <figure><img src="v1_canoer.jpeg" alt="First canoe lampshade prototype"></figure> 
+    <figure><img src="canoe_1.jpeg" alt="Canoe illustration for the first lampshade concept"></figure>
+   
+  </div>
+  <div class="copy" style="margin-top:40px">
+    <p>Next, I made a larger prototype that I cut out using the Cricut with the full scene of a canoer paddling a canoe. I made a drawing with 3 images: first the canoer with the paddle vertical at the start of the stroke, second the canoer with the paddle in the water mid-stroke, and third with the paddle horizontal and out of the water at the end of the stroke. The shadows displayed well on the wall but my current lampshade only had 3 sides and it would need at least 6 to be complete.</p>
+    <div>
+      <figure><img src="Canoe_2.jpeg" alt="Canoe lampshade test"></figure>
+    </div>
+    <p>The biggest challenge was making a frame or structure that would support the lampshade and allow it to spin smoothly and quickly. Without this frame it didn't make much sense for me to cut out a second sheet of cardstock to complete it.At this point I chose to Pivot directions. My instructor, Jonah, encouraged me to explore how I could add dimensions or texture to my design. I made a few test swatches on an unused part of my first prototype</p>
+    <div>
+      <figure><img src="textures_1.jpeg" alt="Texture experiments on cardstock"></figure>
+    </div>
+    
+    <p>From this, I became intrigued by the idea of adding depth and creating a cavity behind a silhouette to let the light in behind the silhouette and create a sort of glow. To test this concept, I made a small prototype with scrap pieces from my second prototype. I felt confident about the results, so I made a full-scale prototype which I used as my final product.</p>
+  </div>
+  <div class="wide"><img src="depth.jpeg" alt="Layered paper construction showing depth and light"></div>
+  <div class="copy" style="margin-top:42px">
+    <p>For my final product I decided to draw a flame with multiple layers. I hypothesized that the layer closest to the bulb would glow and the outside layers would have gradually less intense glows around them. I was hoping to achieve this effect to mimic how a real bonfire glows brightest at its core. I was very pleased with the results and recreated the image 4 times on each side of my rectangular frame so that it could be seen from all sides. I just used small strips of scrap cardstock glued together to create standoffs for each layer. I cut the frame from 2 pieces of A3 cardstock that I folded in half and glued together to create a rectangle.</p>
+  </div>
+  <div class="gallery">
+    <figure><img src="fire_1.jpeg" alt="Final layered flame design"></figure>
+    <figure class="portrait"><img src="fire_2.jpeg" alt="Illuminated final bonfire lampshade"></figure>
+  </div>
+</section>
+
+<section id="cad">
+  <div class="section-title"><span class="index">03</span><h2>CAD Modeling</h2></div>
+  <div class="duo">
+    <div class="copy">
+      <p>I used SolidWorks to create sketches and extrude thin bosses. I then added them to an assembly to create a 2d drawing that I exported to a .dxf file to be read by the Cricut software. I chose to do it this way because in making different parts, I could create different assemblies or configurations with the same parts but move and rotate them to create the drawing for each still in the animation. I am also most comfortable modelling in SolidWorks which helped sway my decision.</p>
+      <p>Once I pivoted directions to the bonfire design, I stayed in SolidWorks but I only made an assembly to check the sizing and the placement of each layer on top of each other. Then I created a drawing with all the layers next to each other to create the .dxf file to send to the Cricut. I used separate sheets of cardstock to cut out the frame but followed the same method to cut them.</p>
+      <div class="files">
+        <a href="fire%20frame.DXF" download>fire frame.DXF ↗</a>
+        <a href="fire%20test%202.dxf" download>fire test 2.dxf ↗</a>
+      </div>
+    </section>
+
+<section id="future">
+  <div class="section-title"><span class="index">04</span><h2>Future Opportunities</h2></div>
+  <div class="duo">
+    <div class="copy">
+      <p>I did not create a solid structure to hold the lightbulb and cord in the lampshade. This would be a logical next step if I wanted a sturdier design. I would also like to see how the glow effect changes with more layers. Another option would be to make one 3D bonfire structure with a space for the lightbulb in the middle rather than just creating the same image on each of the 4 sides of the shade frame.</p>
+      <p>I do have some doubts on whether I would be able to get the same glow effect when not using flat surfaces.</p>
+    </div>
+    <img src="fire_1.jpeg" alt="Final illuminated lampshade">
+  </div>
+</section>
+</main>
+<footer>SUBTRACTIVE MANUFACTURING · LAMPSHADE PROJECT</footer>
+</body>
+</html>
