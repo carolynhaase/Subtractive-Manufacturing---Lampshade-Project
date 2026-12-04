@@ -9,6 +9,9 @@
   --bg:#090807;--panel:#12100e;--text:#f4e9d8;--muted:#b6a797;
   --ember:#ff9b45;--flame:#ff5b24;--line:rgba(255,177,91,.19);
 }
+.sketch-image {
+transform: rotate(-90deg);
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -31,7 +34,7 @@ h1{font-size:clamp(3.1rem,7vw,7.5rem);line-height:.96;letter-spacing:-.055em;mar
 .hero p{max-width:480px;color:var(--muted);font-size:1rem}
 .hero-visual{position:relative}
 .hero-visual:before{content:"";position:absolute;inset:12% 10%;background:rgba(255,104,28,.26);filter:blur(75px);z-index:0}
-.hero-visual img{position:relative;width:100%;height:min(75vh,760px);object-fit:cover;object-position:center;
+.hero-visual img{position:relative;width:100%;height:auto; max-height:75vh; object-fit:contain;;object-position:center;
   border:1px solid rgba(255,183,105,.25);box-shadow:0 0 18px rgba(255,122,44,.25),0 0 65px rgba(255,91,26,.17),0 28px 90px #000}
 .hero-tag{margin-top:30px;color:#d98a50;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
 main{max-width:1440px;margin:auto;padding:0 6vw}
@@ -44,17 +47,25 @@ p{max-width:850px;color:#d1c2b1;margin:0 0 22px}
 .copy{max-width:880px}
 .copy p{font-size:1rem;line-height:1.85}
 .feature{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
-.feature img,.gallery img,.wide img{display:block;width:100%;object-fit:cover;border:1px solid rgba(255,174,94,.22);
-  box-shadow:0 0 12px rgba(255,125,43,.18),0 0 38px rgba(255,91,26,.12),0 20px 60px rgba(0,0,0,.55)}
-.feature img{aspect-ratio:4/3}
+.feature img,.gallery img,.wide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid rgba(255,174,94,.22);
+  box-shadow: 0 0 12px rgba(255,125,43,.18),
+              0 0 38px rgba(255,91,26,.12),
+              0 20px 60px rgba(0,0,0,.55);
+}
+
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:35px}
 .gallery figure{margin:0}
-.gallery img{aspect-ratio:4/3}
-.gallery .portrait img{aspect-ratio:4/5}
+
+
 figcaption{font-size:.72rem;color:#a98f78;margin:11px 2px 0}
 .wide{margin:42px 0 0;position:relative}
 .wide:before{content:"";position:absolute;inset:15% 8%;background:rgba(255,100,27,.2);filter:blur(65px);z-index:-1}
-.wide img{max-height:850px;aspect-ratio:16/9}
+
 .text-block{max-width:900px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
 .duo img{width:100%;border:1px solid var(--line);box-shadow:0 0 35px rgba(255,112,37,.16)}
@@ -109,7 +120,7 @@ footer{margin-top:30px;padding:42px 6vw;border-top:1px solid var(--line);color:#
     <div class="copy">
       <p>At first I wanted to explore how I could use shadows to create a story. I thought of a flipbook animation and a Zoetrope. I wanted to mimic these effects using just the shadow from the lightbulb against a nearby wall. By spinning the lampshade quickly with between the different images on each side it would give the appearance of a moving image. I chose to use the cardstock because it could be folded more easily without needing notches or joints.</p>
      </div>	
-     <img src="sketch.jpeg" alt="Initial lampshade concept sketch">
+     <img class= "sketch-image" src="sketch.jpeg" alt="Initial lampshade concept sketch">
      </div>
       <p>My first prototype was very simple and hand-cut with the goal figuring out what size to make the lampshade and the distances between the bulb &amp; the lampshade and the lampshade &amp; the wall to get a recognizable shadow. I found that the lampshade needed to be about a meter from the wall with the bulb about 20 cm away from the lampshade. Even here the shadow was still somewhat blurry which also told me that I should not make the details of the image too small.</p>
   </div>
